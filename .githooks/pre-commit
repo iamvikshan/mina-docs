@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -e
+if [ "${GITHOOKS_SKIP:-}" = "1" ]; then
+  echo "GITHOOKS_SKIP=1; skipping pre-commit hooks"
+  exit 0
+fi
+sh "$(git rev-parse --show-toplevel)/.githooks/sentry.sh" || exit $?
+
+echo "Running Bun formatter on staged files..."
+bun fmt --staged

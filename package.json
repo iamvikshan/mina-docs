@@ -10,9 +10,9 @@
     "build": "zudoku build",
     "build:prd": "bun install --production --frozen-lockfile && zudoku build",
     "preview": "zudoku preview",
-    "prepare": "test -d .git && husky || true",
-    "f": "oxfmt --write .",
-    "f:check": "oxfmt --check .",
+    "prepare": "test -d .git && git config core.hooksPath .githooks || true",
+    "f": "bun fmt",
+    "f:check": "bun fmt --check",
     "lint:fix": "oxlint --fix .",
     "lint": "oxlint .",
     "types": "tsc --noEmit",
@@ -25,8 +25,6 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
-    "husky": "^9.1.7",
-    "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "typescript": "^7.0.2"
   }
